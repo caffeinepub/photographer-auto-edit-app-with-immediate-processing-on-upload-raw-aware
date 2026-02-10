@@ -1,0 +1,17 @@
+{
+  "frontend/src/index.css": "Global styles with warm monochrome OKLCH color palette optimized for photography applications, supporting both light and dark modes with professional aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom Inter font family, extended color tokens, refined border radius values, and custom shadow utilities for a cohesive design system.",
+  "frontend/src/App.tsx": "Root application component that handles authentication state, conditionally renders sign-in screen or authenticated dashboard, and includes toast notifications.",
+  "frontend/src/lib/fileTypes.ts": "Utility functions for detecting RAW file extensions, validating supported image types, and generating user-facing format descriptions.",
+  "frontend/src/lib/userMessages.ts": "Centralized user-friendly status messages, error handling, RAW-specific messaging, and session limit messages for consistent UI feedback.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching user images with polling, uploading images with progress tracking, and retrieving specific image details.",
+  "frontend/src/components/auth/SignInScreen.tsx": "Landing page with hero section, feature highlights, and Internet Identity sign-in button, using generated brand assets.",
+  "frontend/src/components/layout/AppHeader.tsx": "Sticky header displaying app logo, branding, and sign-out button with query cache clearing on logout.",
+  "frontend/src/components/dashboard/Dashboard.tsx": "Main authenticated view composing upload panel, gallery grid, and photo detail modal with state management.",
+  "frontend/src/components/upload/UploadPanel.tsx": "Multi-file upload interface with 500-per-session limit enforcement, bounded-concurrency queue (3 concurrent), persistent session counter, drag-and-drop support, per-item progress tracking, queue status display, and retry/remove actions for queued and failed items.",
+  "frontend/src/components/gallery/Gallery.tsx": "Grid layout displaying all user photos with loading states, empty state, and error handling, sorted newest-first.",
+  "frontend/src/components/gallery/GalleryItem.tsx": "Individual gallery card showing photo preview, RAW badge, processing status indicators, and click-to-view-details interaction.",
+  "frontend/src/components/detail/PhotoDetailView.tsx": "Modal dialog displaying full photo preview, metadata, processing status, RAW information alerts, and download actions for original and edited versions.",
+  "frontend/src/hooks/useUploadSessionLimit.ts": "Session-scoped upload limit manager that tracks accepted items toward 500 limit, exposes remaining capacity, provides helpers to clip/reject overflow files, and supports decrementing capacity when queued items are removed.",
+  "frontend/src/hooks/useUploadQueue.ts": "Bounded-concurrency upload queue hook (worker-pool style) that processes up to 3 concurrent uploads, exposes task state (queued/uploading/success/error), supports removing queued tasks before start, and allows retrying failed tasks."
+}

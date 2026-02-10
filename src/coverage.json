@@ -1,0 +1,59 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T23:30:56.319Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Enforce and clearly communicate a limit of up to 500 photos uploaded/processed per browser session, including preventing users from queueing more than 500 uploads at a time and showing an English user-facing message when the limit would be exceeded.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useUploadSessionLimit.ts",
+          "frontend/src/lib/userMessages.ts",
+          "frontend/src/components/upload/UploadPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useUploadSessionLimit.ts",
+          "frontend/src/lib/userMessages.ts",
+          "frontend/src/components/upload/UploadPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Make large batch uploads (up to 500 files) reliable and responsive by queuing uploads and limiting concurrent uploads so the UI does not freeze or attempt to upload hundreds of files simultaneously.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useUploadQueue.ts",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/upload/UploadPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useUploadQueue.ts",
+          "frontend/src/components/upload/UploadPanel.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/upload/UploadPanel.tsx",
+    "frontend/src/hooks/useUploadQueue.ts",
+    "frontend/src/hooks/useUploadSessionLimit.ts",
+    "frontend/src/lib/userMessages.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

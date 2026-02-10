@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build an app for photographers that automatically edits uploaded photos, primarily in RAW format.",
+  "architectural_notes": [
+    "Define and enforce a per-session batch limit (500 images) for uploads/processing, including server-side validation and user-facing progress/limits messaging."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-require-authentication-before-users-can-upload-view-or-download-photos",
+      "title": "Implement Internet Identity sign-in and require authentication before users can upload, view, or download photos.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-photo-upload-flow-that-accepts-common-image-formats-and-raw-file-extensions-and-immediately-starts-an-automatic-edit-pipeline-after-selection-upload",
+      "title": "Add a photo upload flow that accepts common image formats and RAW file extensions, and immediately starts an automatic edit pipeline after selection/upload.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-automatic-editing-presets-for-supported-formats-and-ensure-the-edited-result-is-generated-and-stored-as-a-downloadable-derivative-immediately-after-upload-completes",
+      "title": "Implement automatic editing presets for supported formats and ensure the edited result is generated and stored as a downloadable derivative immediately after upload completes.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-raw-aware-behavior-raw-files-must-be-accepted-and-stored-as-originals-and-the-app-must-clearly-communicate-editing-preview-support-and-status-for-raw-files",
+      "title": "Provide RAW-aware behavior: RAW files must be accepted and stored as originals, and the app must clearly communicate editing/preview support and status for RAW files.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-gallery-dashboard-that-lists-uploaded-photos-with-thumbnails-previews-when-available-processing-status-and-actions-to-view-details-and-download-original-edited-outputs",
+      "title": "Add a gallery/dashboard that lists uploaded photos with thumbnails/previews (when available), processing status, and actions to view details and download original/edited outputs.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-product-ui-ux-copy-in-english-explaining-the-automatic-workflow-and-any-limitations-especially-around-raw-without-exposing-internal-errors",
+      "title": "Add clear product UI/UX copy in English explaining the automatic workflow and any limitations (especially around RAW) without exposing internal errors.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-suitable-for-a-professional-photography-tool-distinct-style-consistent-spacing-typography-colors-and-use-it-across-upload-gallery-and-detail-views",
+      "title": "Apply a cohesive visual theme suitable for a professional photography tool (distinct style, consistent spacing/typography/colors) and use it across upload, gallery, and detail views.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-brand-images-in-the-frontend-and-render-them-in-the-app-shell-e-g-header-login-screen-from-frontend-public-assets-generated",
+      "title": "Generate and include required static brand images in the frontend and render them in the app shell (e.g., header/login screen) from frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-and-clearly-communicate-a-limit-of-up-to-500-photos-uploaded-processed-per-browser-session-including-preventing-users-from-queueing-more-than-500-uploads-at-a-time-and-showing-an-english-user-facing-message-when-the-limit-would-be-exceeded",
+      "title": "Enforce and clearly communicate a limit of up to 500 photos uploaded/processed per browser session, including preventing users from queueing more than 500 uploads at a time and showing an English user-facing message when the limit would be exceeded.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-large-batch-uploads-up-to-500-files-reliable-and-responsive-by-queuing-uploads-and-limiting-concurrent-uploads-so-the-ui-does-not-freeze-or-attempt-to-upload-hundreds-of-files-simultaneously",
+      "title": "Make large batch uploads (up to 500 files) reliable and responsive by queuing uploads and limiting concurrent uploads so the UI does not freeze or attempt to upload hundreds of files simultaneously.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Automatically process and edit uploaded photographer images (including RAW format) immediately upon upload",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend data model and APIs to persist original uploads, derived edited outputs, and processing status per authenticated user, using a single Motoko actor.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Support uploading and processing up to 500 pictures per session (batch/session limit increase with appropriate UX feedback)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Photographer auto-edit app with immediate processing on upload (RAW-aware)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

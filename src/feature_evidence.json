@@ -1,0 +1,48 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-enforce-and-clearly-communicate-a-limit-of-up-to-500-photos-uploaded-processed-per-browser-session-including-preventing-users-from-queueing-more-than-500-uploads-at-a-time-and-showing-an-english-user-facing-message-when-the-limit-would-be-exceeded",
+      "featureTitle": "Enforce and clearly communicate a limit of up to 500 photos uploaded/processed per browser session, including preventing users from queueing more than 500 uploads at a time and showing an English user-facing message when the limit would be exceeded.",
+      "files": [
+        "frontend/src/components/upload/UploadPanel.tsx",
+        "frontend/src/hooks/useUploadSessionLimit.ts",
+        "frontend/src/lib/userMessages.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-large-batch-uploads-up-to-500-files-reliable-and-responsive-by-queuing-uploads-and-limiting-concurrent-uploads-so-the-ui-does-not-freeze-or-attempt-to-upload-hundreds-of-files-simultaneously",
+      "featureTitle": "Make large batch uploads (up to 500 files) reliable and responsive by queuing uploads and limiting concurrent uploads so the UI does not freeze or attempt to upload hundreds of files simultaneously.",
+      "files": [
+        "frontend/src/components/upload/UploadPanel.tsx",
+        "frontend/src/hooks/useUploadQueue.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

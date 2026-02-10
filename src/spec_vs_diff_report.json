@@ -1,0 +1,26 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T23:30:56.316Z",
+  "summary": "The diff adds a bounded-concurrency upload queue hook and a session-scoped 500-upload limiter, and integrates both into the upload panel with user-facing English messages and a visible session counter. Based on the provided excerpts, REQ-10 and REQ-11 appear implemented.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Claims of “drag-and-drop support” and “queue status display” are stated in a summary but are not directly evidenced in the provided truncated diff excerpt.",
+      "reason": "The only direct code evidence shown for UploadPanel is truncated before any drag-and-drop handlers or explicit queue status UI; the claim appears in a secondary summary file rather than confirmed code.",
+      "evidence": [
+        "frontend-file-summaries.txt",
+        "frontend/src/components/upload/UploadPanel.tsx (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/upload/UploadPanel.tsx",
+    "frontend/src/hooks/useUploadQueue.ts",
+    "frontend/src/hooks/useUploadSessionLimit.ts",
+    "frontend/src/lib/userMessages.ts",
+    "project_state.json"
+  ]
+}

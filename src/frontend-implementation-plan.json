@@ -1,0 +1,61 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Support 500-photo per-session upload limit with responsive queued uploads",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Enforce a 500-photos-per-browser-session limit with clear UI messaging, blocking excess selections, and a persistent session counter.",
+      "acceptanceCriteria": [
+        "A user can select and upload photos in multiple batches until they reach 500 total uploads in the current browser session.",
+        "If selecting or adding files would exceed 500 total uploads in the current session, the UI blocks the extra files from being queued and shows a clear English message explaining the 500-per-session limit.",
+        "The UI displays a persistent counter such as \"Session uploads: X / 500\" (or equivalent) so the user can track remaining capacity.",
+        "Refreshing the page or starting a new browser session resets the session counter (session-scoped behavior)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useUploadSessionLimit.ts",
+          "operation": "create",
+          "description": "Add a small session-scoped (in-memory) upload limit state manager that tracks accepted items toward the 500 limit, exposes remaining capacity, provides a helper to cap/clip newly selected files to remaining capacity, and supports decrementing capacity when a queued (not yet started) item is removed/canceled."
+        },
+        {
+          "path": "frontend/src/lib/userMessages.ts",
+          "operation": "modify",
+          "description": "Add/extend user-facing English messages for the 500-per-session limit (e.g., a clear error/notice string when selection exceeds remaining capacity) and export a helper/constant for consistent reuse across the upload UI."
+        },
+        {
+          "path": "frontend/src/components/upload/UploadPanel.tsx",
+          "operation": "modify",
+          "description": "Implement the 500-per-session enforcement in the upload UI: show a persistent counter (e.g., \"Session uploads: X / 500\"), prevent queueing more than remaining capacity when selecting/adding files (clip or reject the overflow), and show a clear English message (inline and/or toast) whenever the limit would be exceeded. Ensure the counter is session-scoped (resets on refresh) and updates correctly across multiple selection batches, including freeing capacity only when a queued item is removed before it starts uploading."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Make large batch uploads (up to 500 files) responsive by using a bounded-concurrency upload queue with per-item progress, cancellation of pending items, and retry for failed items.",
+      "acceptanceCriteria": [
+        "When a user selects hundreds of files, the app remains responsive and does not start 500 simultaneous uploads.",
+        "Uploads are processed from a queue with a bounded concurrency (implementation-defined) and each item’s progress/status continues to update in the upload list.",
+        "A user can still remove a pending item from the queue before it starts uploading, and retry failed items, without breaking the queue.",
+        "Successful uploads continue to appear in the gallery as they complete (via existing query invalidation/polling)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useUploadQueue.ts",
+          "operation": "create",
+          "description": "Create a reusable bounded-concurrency upload queue hook (worker-pool style) that accepts upload tasks, runs only N concurrent uploads, exposes task state (queued/uploading/success/error), supports removing a queued task before start, and supports retrying a failed task by re-queueing it. Ensure it remains stable under hundreds of tasks and avoids UI freezes."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Ensure the upload mutation remains compatible with queued execution and progress updates. Continue using the blob-storage ExternalBlob upload progress capability for per-item progress reporting (Verify the component's usage instructions before implementing.) Maintain gallery refresh behavior via React Query invalidation/polling."
+        },
+        {
+          "path": "frontend/src/components/upload/UploadPanel.tsx",
+          "operation": "modify",
+          "description": "Refactor upload flow to enqueue items instead of starting all uploads immediately: integrate the bounded-concurrency queue, keep per-item progress updates in the list, allow removing queued items before start, and allow retrying failed items without breaking the queue. Ensure successful uploads continue to populate the gallery via existing React Query invalidation/polling. Use the blob-storage ExternalBlob progress mechanism already leveraged by the upload mutation (Verify the component's usage instructions before implementing.)"
+        }
+      ]
+    }
+  ]
+}

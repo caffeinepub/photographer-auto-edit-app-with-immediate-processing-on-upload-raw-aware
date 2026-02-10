@@ -1,0 +1,69 @@
+{
+  "kind": "build_request",
+  "title": "Support uploading and processing up to 500 photos per session",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Enforce and clearly communicate a limit of up to 500 photos uploaded/processed per browser session, including preventing users from queueing more than 500 uploads at a time and showing an English user-facing message when the limit would be exceeded.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Yes please add a simple gallery view and allow me to upload and process 500 pictures per session."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can select and upload photos in multiple batches until they reach 500 total uploads in the current browser session.",
+        "If selecting or adding files would exceed 500 total uploads in the current session, the UI blocks the extra files from being queued and shows a clear English message explaining the 500-per-session limit.",
+        "The UI displays a persistent counter such as \"Session uploads: X / 500\" (or equivalent) so the user can track remaining capacity.",
+        "Refreshing the page or starting a new browser session resets the session counter (session-scoped behavior)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Make large batch uploads (up to 500 files) reliable and responsive by queuing uploads and limiting concurrent uploads so the UI does not freeze or attempt to upload hundreds of files simultaneously.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "allow me to upload and process 500 pictures per session."
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a user selects hundreds of files, the app remains responsive and does not start 500 simultaneous uploads.",
+        "Uploads are processed from a queue with a bounded concurrency (implementation-defined) and each item’s progress/status continues to update in the upload list.",
+        "A user can still remove a pending item from the queue before it starts uploading, and retry failed items, without breaking the queue.",
+        "Successful uploads continue to appear in the gallery as they complete (via existing query invalidation/polling)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/components/ui (read-only shadcn components).",
+    "Do not modify immutable hook paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Backend must remain a single Motoko actor in backend/main.mo; only add migration logic if an existing stable state schema must change."
+  ],
+  "nonGoals": [
+    "Do not add new authentication methods beyond Internet Identity.",
+    "Do not add real-time features (WebSockets/push notifications).",
+    "Do not change the existing gallery/dashboard feature set beyond what is necessary to support the 500-per-session upload experience."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
